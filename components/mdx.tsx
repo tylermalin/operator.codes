@@ -9,6 +9,7 @@ import { WhoIsBound, AuthorityCheck, SeriesCost } from "@/components/figures/age
 import { SeedPosition, TermSheetCheck, RunwayToA, SeedChecklist } from "@/components/figures/seed-interactives";
 import { HopCounter, WallFilter, PilotPlan } from "@/components/figures/lkg-interactives";
 import { DriftCheck } from "@/components/figures/lexops-interactives";
+import { WeightsSelector, TierLadder, ClaimChecker } from "@/components/figures/sendable-interactives";
 
 // The registration point for anything an essay embeds beyond prose:
 // illustrations, figures, charts, interactives. Add a component here,
@@ -64,4 +65,7 @@ export const mdxComponents = {
   WallFilter,
   PilotPlan,
   DriftCheck,
+  WeightsSelector,
+  TierLadder,
+  ClaimChecker,
 };

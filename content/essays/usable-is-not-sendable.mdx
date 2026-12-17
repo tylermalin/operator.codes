@@ -1,0 +1,122 @@
+---
+title: "Usable Is Not Sendable"
+description: "Grading AI for the work product that carries a lawyer's name. Benchmarks now ask whether output is good. Lawyers need to know whether they can sign it."
+date: "2026-12-17"
+domain: "legal engineering"
+tier: "free"
+draft: true
+image: "/images/essays/usable-is-not-sendable/hero.jpg"
+keyPoints:
+  - "Benchmarks now grade whether agent output is good. Lawyers need to know whether they can sign it."
+  - "In Harvey's LAB 2.0 results, leading models produced complete work less than 25% of the time."
+  - "The gap between usable and sendable is where liability sits, and where a verification layer should be built."
+---
+
+Benchmarks now ask whether AI output is good. Lawyers need a sharper test: could they sign it? That gap is where liability sits, and where the next layer of legal infrastructure will get built.
+
+In my work I come across firms that consistently produce memos, briefs, and contract drafts that would pass review but are not ready for signature.
+
+Not long ago, I reviewed an internal compliance and data-retention audit memo that shows this gap clearly. On paper, it was flawless: fourteen pages of careful statutory citations, clear risk matrices, and rigorous regulatory cross-references. A junior partner or mid-level reviewer would have graded it a comfortable pass. Yet when it reached the executive desk for sign-off, it stalled.
+
+The draft recommended an immediate, uniform policy transition across three newly acquired offices. It overlooked a legacy off-site storage contract with a $120,000 extraction penalty, and it named no owner to manage the vendor friction. It was legally accurate, but operationally unexecutable. It could be approved as an intellectual exercise, but no executive could sign it as policy on Monday morning.
+
+There is a vast difference between work that is merely accurate and work that is ready for a signature. Bridging that gap is what separates routine drafting from indispensable counsel.
+
+This essay starts from [Harvey's LAB 2.0 announcement](https://www.harvey.ai/blog/introducing-legal-agent-benchmark-2-0). It is a serious attempt to grade legal work by what lawyers prefer. Its results are useful. Its headline number points at a problem the post does not name directly.
+
+## The core insight
+
+Harvey's post moves from whether an agent's work is correct to whether it is good. That move is right. It also leaves a second question unasked, and that second question matters more to a practicing lawyer.
+
+The post reports that leading models produced complete work less than 25% of the time across 100 tasks. Usable work is common. Complete work is rare. That gap separates a first draft someone must rebuild from a document someone can send under their own name.
+
+## Why current grading fails
+
+Rubrics came first. They work like unit tests: a checklist of conclusions a good answer should reach. Harvey's team found that rubric scores only partly predicted what lawyers preferred. A checklist can confirm that the right answer is present. It struggles to reward clear judgment, sound prioritization, or the omission of irrelevant material.
+
+Automated judges inherit a different problem. A grader trained on lawyer preferences learns what lawyers reward, and lawyers reward reasoning, clarity, and presentation. Those traits are visible on the page. Accuracy often is not. A confident, well-organized memo with one invented citation can beat a plainer memo that is right. The grader carries that bias unless someone tests accuracy on its own.
+
+Aggregation is the third failure. Counting per-axis wins is a method choice, and different weightings can change the winner. The post's top model is the consensus pick on 43% of tasks. The ranking records a weighting choice. It does not measure the work directly.
+
+## What the lawyers said
+
+Over 100 lawyers reviewed outputs from a dozen models, ranked them, and marked each one as usable, complete, or neither. Lawyers agreed in more than two-thirds of comparisons, but that agreement rose when the models were clearly different in quality. They agreed on the best model for a given task only 38% of the time.
+
+That second number is the one to build around. It does not show that lawyers are careless. The post says raters identified the same strengths and weaknesses and weighed them differently. Some wanted comprehensive analysis they could mine. Others wanted concise analysis they could turn into a final draft. Both preferences are reasonable. One global score cannot serve both.
+
+<WeightsSelector />
+
+## The structural shift
+
+Most AI evaluation stops at the first tier. Legal work has three, and the liability sits at the top one.
+
+<Figure
+  src="/images/essays/usable-is-not-sendable/diagram.jpg"
+  alt="Three ascending steps shaded from grey to amber, with a dotted line rising across them, representing usable, sendable, and verified"
+  caption="Three tiers: usable, sendable, verified. Liability sits at the top."
+  width={1600}
+  height={1600}
+/>
+
+<TierLadder />
+
+| Tier | The question it answers | Who certifies it | Main blind spot |
+| --- | --- | --- | --- |
+| Usable | Is this a helpful start? | Lawyer preference votes | Whether each claim traces to a source |
+| Sendable | Could I sign this as my own work? | The signing lawyer | Verification of individual claims |
+| Verified | Does every claim and citation trace to the record? | Machine check, then attorney review | Judgment, unless the attorney supplies it |
+
+The post's "complete" bar is close to sendable. A lawyer would use the work with minimal corrections. But the bar that carries liability is narrower. The signing lawyer must be able to stand behind every factual statement, and that requires a state the post does not measure.
+
+The shift is from taste to traceability. Taste is what graders learn best. Traceability is what they learn least, because it belongs to individual claims, not to the document as a whole.
+
+## The mechanism
+
+Three pieces make this workable, and none of them depends on a better model. Each one changes what gets evaluated.
+
+1. **Claim-level verification.** Break each draft into factual assertions. Link each assertion to a passage in the matter file or a retrieved source. Resolve each citation against an authoritative database. The output is a ledger, not a grade. A claim with no source is flagged, not scored.
+2. **Declared weights.** Each deployment states in advance how it trades reasoning against concision, and how much accuracy outweighs style. A litigation team preparing a motion and an in-house team reviewing a vendor form should not share the same weights. Write the weights down, and log them with every output. A taste judgment becomes a decision rule someone can audit.
+3. **Practitioner profiles.** The 38% disagreement points to the right unit of evaluation. That unit is the practitioner or the firm, not the model. A profile records how a given lawyer weighs the tradeoffs, learned from their edits and accepted drafts. It tells the system which draft to hand that lawyer first.
+
+Judgment stays with the lawyer. The lawyer can see what the system checked, what it could not check, and what it assumed.
+
+<Figure
+  src="/images/essays/usable-is-not-sendable/ledger.jpg"
+  alt="A checklist table with rows marked by check symbols, and a few empty dashed cells left unchecked"
+  caption="The output is a ledger, not a grade."
+  width={1600}
+  height={1200}
+/>
+
+<ClaimChecker />
+
+## Where this breaks
+
+Read these limits first.
+
+- **Vendor-run benchmarks.** Harvey sells legal AI built on these models and publishes the ranking. The results may still be sound. Readers should weigh the source, and no one should repeat the rankings as neutral fact.
+- **Estimated results.** The post estimates one leading model's rates from model comparisons and partial human review. Treat that figure as provisional until the full data is published.
+- **Inherited judge bias.** An automated grader trained on preferences inherits the preference for polish. Accuracy needs its own validation, separate from overall preference.
+- **Verification has a cost.** Claim-level checking takes time, and a ledger full of flags can overwhelm the reviewer it was meant to help. Output has to be short enough to act on.
+- **Snapshot research.** Search against a snapshot can return outdated case law. A citation that verifies today may not be good law at signing, so the check has to run close to the moment of signature.
+- **Liability does not transfer.** A verification layer changes what the attorney reviews. It does not change who signs. Selling it as if it did invites the overreliance that agent-scale review already risks.
+
+## Implications
+
+**For deployers.** Ask vendors what the output carries, not which model scores highest. Request the claim ledger, the declared weights, and accuracy measured on held-out matters. If a vendor cannot show the ledger, the output is usable, not sendable.
+
+**For firms.** The gap between complete and sendable is where supervision lives. A firm that writes its own standard for sendable work, with its own weights and verification steps, owns a workflow that carries liability. That is a more durable position than owning a model.
+
+**For adjacent fields.** Carbon diligence shows the same gap. A verification memo that works internally but cannot survive an investor or registry review is usable, not sendable. The stakes differ by sector. The test does not.
+
+**For the market.** A gap of this size attracts businesses. The layer that packages verification and attorney review sits between model vendors and firms. Whoever runs that layer, with auditable records, can earn trust that a model vendor cannot earn by itself.
+
+## Thesis
+
+A benchmark that grades for taste tells a lawyer which draft to read first. It does not tell that lawyer which draft they can sign.
+
+Closing that gap requires a tier above complete. Every claim traces to its source, every weight is declared in advance, and every output is logged. The model gets the work to usable. Traceability gets it to sendable.
+
+Whoever builds that second step owns the part of legal work that carries the risk.
+
+*Source: [Introducing Legal Agent Benchmark 2.0](https://www.harvey.ai/blog/introducing-legal-agent-benchmark-2-0), Harvey Research, December 17, 2026.*
