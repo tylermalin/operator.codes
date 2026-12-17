@@ -10,6 +10,7 @@ import { SeedPosition, TermSheetCheck, RunwayToA, SeedChecklist } from "@/compon
 import { HopCounter, WallFilter, PilotPlan } from "@/components/figures/lkg-interactives";
 import { DriftCheck } from "@/components/figures/lexops-interactives";
 import { WeightsSelector, TierLadder, ClaimChecker } from "@/components/figures/sendable-interactives";
+import { TokenLinkChecker, TokenWalkthrough } from "@/components/figures/tokenized-interactives";
 
 // The registration point for anything an essay embeds beyond prose:
 // illustrations, figures, charts, interactives. Add a component here,
@@ -68,4 +69,6 @@ export const mdxComponents = {
   WeightsSelector,
   TierLadder,
   ClaimChecker,
+  TokenLinkChecker,
+  TokenWalkthrough,
 };
