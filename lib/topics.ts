@@ -17,6 +17,8 @@ export const TOPIC_INTROS: Record<string, string> = {
     "Data centers, carbon markets, and the physical systems behind climate numbers: who carries the cost, and whether the data is real.",
   "capital-markets":
     "How early-stage capital is priced right now, from Carta's data, and how founders should raise in a market that concentrates.",
+  governance:
+    "Who writes the rules, who can see the record, and how long it takes to appear: power, money, and disclosure treated as a verification problem.",
 };
 
 export function topicSlug(domain: string): string {

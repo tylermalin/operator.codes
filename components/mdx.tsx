@@ -11,6 +11,15 @@ import { HopCounter, WallFilter, PilotPlan } from "@/components/figures/lkg-inte
 import { DriftCheck } from "@/components/figures/lexops-interactives";
 import { WeightsSelector, TierLadder, ClaimChecker } from "@/components/figures/sendable-interactives";
 import { TokenLinkChecker, TokenWalkthrough } from "@/components/figures/tokenized-interactives";
+import {
+  BillionCounter,
+  CommonsRegimes,
+  RuleChanges,
+  BillionaireCount,
+  CompoundingCalc,
+  DisclosureLag,
+  MoneyFlow,
+} from "@/components/figures/meadow-interactives";
 
 // The registration point for anything an essay embeds beyond prose:
 // illustrations, figures, charts, interactives. Add a component here,
@@ -71,4 +80,11 @@ export const mdxComponents = {
   ClaimChecker,
   TokenLinkChecker,
   TokenWalkthrough,
+  BillionCounter,
+  CommonsRegimes,
+  RuleChanges,
+  BillionaireCount,
+  CompoundingCalc,
+  DisclosureLag,
+  MoneyFlow,
 };
