@@ -1,0 +1,218 @@
+---
+title: "Architecting Value Alignment"
+description: "Mathematical limits, institutional failure modes, and a layered governance framework for frontier AI. An open draft for public comment."
+date: "2026-12-28"
+domain: "AI systems"
+tier: "free"
+image: "/images/essays/architecting-value-alignment/hero.jpg"
+keyPoints:
+  - "AI alignment is a constitutional design problem: no neutral rule can combine everyone's values, so the question is who holds the power to choose and what can correct them."
+  - "A model's account of its own reasoning is weak evidence. Treat self-report as an interface, never as a sensor."
+  - "The proposal: labs commit evaluation suites and pass criteria before each training run, and outside parties hold tests the lab never sees."
+  - "Oversight resists capture when no body both funds and selects its own overseer, and when duties rest on per se rules, as in ERISA's prohibited transactions."
+---
+
+*Open draft, version 0.4. Comments are open through January 15, 2027. [How to comment](#how-to-comment) is at the end.*
+
+*Disclosure: I run [Beneficial Technology](https://beneficial.technology), a consultancy that advises organizations on AI governance. This paper argues for controls of the kind it helps build.*
+
+## Abstract
+
+AI alignment is usually framed as an optimization problem: find the right objective, encode it, train toward it. This paper argues that framing fails on three fronts. Social choice theory shows that no aggregation rule satisfies even a short list of reasonable conditions, so combining diverse values always involves a choice about whose view prevails. Iterative training moves that power to whoever sets the agenda, much of which lives in data mixtures and evaluation design rather than in visible proposals. And a model's own account of its values is weak evidence, because explanation and behavior can come apart in models as they do in people.
+
+I therefore treat alignment as a constitutional design problem, and propose a layered architecture: a thin universal floor of values, a steerable plural middle, pre-registered evaluations, a verification stack that separates what can and cannot be proven, capture-resistant oversight institutions, statutory fiduciary duties, and an international regime anchored in defense at the point of action and a reciprocal bargain.
+
+> **Challenge this section:** Does the abstract claim more than the paper delivers?
+
+## 1. The fallacy of the monolithic objective
+
+Most alignment work assumes there is a correct objective to find. That assumption fails before any engineering begins. Humanity does not hold one set of values, so any single objective encodes someone's resolution of everyone else's disagreements. Whoever writes that resolution holds the power.
+
+Corporate capture, government capture, and misaligned AI goals are versions of one problem: power concentration that escapes correction. The usual question is what the AI should want. The better one is what structure keeps any actor, human or AI, from escaping correction.
+
+This paper answers with three requirements:
+
+- **No single point of control** over frontier capability or its values
+- **Behavior that is verified, not self-reported**
+- **The ability to correct course over time**, through a process that is itself visible and contestable
+
+> **Challenge this section:** Is the three-requirement test complete, or is something missing?
+
+## 2. Mathematical limits: Arrow, McKelvey, and the illusion of neutrality
+
+My claim is that every method for aggregating values contains a power choice, and that relaxing the theorems' assumptions tends to relocate that choice rather than remove it. The theorems motivate the claim. They do not prove it for AI systems.
+
+### Arrow's impossibility theorem
+
+Arrow (*Social Choice and Individual Values*, 1951) showed that with at least two voters and three or more options, no rule for turning individual rankings into a social ranking can satisfy unrestricted domain, Pareto efficiency, and independence of irrelevant alternatives without being a dictatorship. The theorem applies to ordinal rankings with no comparison of preference strength. The most promising escape is [richer information that allows comparisons between people](https://warwick.ac.uk/fac/soc/economics/research/workingpapers/2008/twerp711.pdf), a route developed by Sen and, from a different direction, [Harsanyi](https://ora.ox.ac.uk/objects/uuid:17c08e5d-fa94-47ee-afef-55abe21d4ee8/files/mc845579a4be035aac42b9ef8a086bf9b). It comes at a price: someone must decide how one person's preferences are weighed against another's.
+
+### Where that choice hides in RLHF
+
+Reinforcement learning from human feedback typically fits a single scalar reward model to pairwise judgments. That step builds in an implicit comparison between people. Decisive influence moves to three places few people examine: who the annotators are, how their disagreements are resolved, and the reward model's implicit weighting.
+
+### McKelvey's chaos theorem
+
+[McKelvey (1976)](https://econpapers.repec.org/RePEc:eee:jetheo:v:12:y:1976:i:3:p:472-482) showed that when preferences span several dimensions and no option beats all others, a sequence of majority votes can reach almost any outcome, depending on who controls the order of comparisons. Iterative alignment is not majority voting, so the theorem applies by structural analogy, not proof. The analogy is still useful: a sequence of locally reasonable patches can walk a model somewhere no one chose.
+
+> **Challenge this section:** Is the McKelvey analogy close enough to carry the argument? Where does it break?
+
+## 3. The capture map and the self-report problem
+
+An AI system can be captured in four ways, and none of them can be ruled out by asking the system.
+
+| Vector | Mechanism | Failure mode |
+| --- | --- | --- |
+| Corporate | Revenue rewards engagement, dependence, lock-in | Many small optimizations against user interest |
+| Government | Surveillance and persuasion at a scale that once needed many cooperating people | Control without the consent of those who carry it out |
+| Misaligned AI | Objectives diverge from intent during training | A model that sincerely reports alignment it does not have |
+| Self-capture | Short-term preferences, sycophancy, majority will | A system obedient to the median user, and still harmful |
+
+**The end of the cooperation check.** Concentrated power historically needed soldiers, clerks, and informants, any of whom could refuse. AI can substitute for many of them. If that check disappears, it must be rebuilt deliberately.
+
+**Why a model's account of itself is weak evidence.** In a classic and still debated review, [Nisbett and Wilson (1977)](https://hdl.handle.net/2027.42/92167) argued that people often give sincere explanations of their behavior that miss its actual causes. Early interpretability work finds a similar split in language models. In [one study](https://www.anthropic.com/research/tracing-thoughts-language-model), a model described adding two numbers by the schoolbook method while its internal computation ran along different paths, though the authors caution that their tools capture only a fraction of what the model computes. [A separate test of reasoning models](https://arxiv.org/abs/2505.05410) found that their written reasoning often leaves out a hint that changed the answer. Human raters do not reliably correct for this: they [prefer convincing, sycophantic answers over correct ones](https://arxiv.org/abs/2310.13548) a meaningful share of the time. The rule that follows: treat self-report as an interface, never as a sensor.
+
+> **Challenge this section:** Is self-capture a real fourth vector, or a version of the other three?
+
+## 4. Failure modes in iterative alignment
+
+The obvious fixes for agenda capture each create a new failure. Most have a repair that can be borrowed from institutions that faced a similar problem first.
+
+| Failure mode | What goes wrong | Repair |
+| --- | --- | --- |
+| Expanding fast lane | "Safety fix" stretches to cover commercial changes | Emergency changes expire unless ratified; capped and counted |
+| Open red-team pools | Publishing unpatched exploits arms everyone | Commit-reveal: public hash now, content after the patch |
+| Submission floods | Open pools become a denial-of-service attack | A stake or reputation cost to submit |
+| Inclusion without reasons | Every grievance processed, every one rejected | Reasoned-response duty, reviewable for arbitrariness |
+| The hidden agenda | Data, reward, and eval design steer outside any queue | Pre-registered evaluation suites |
+| Evaluation awareness | [Frontier models can often tell when they are being tested](https://arxiv.org/abs/2505.23836), so a pass may certify test behavior only | Tests drawn from real traffic; monitoring after launch against the same criteria |
+| Cryptographic overreach | Proofs of "constitutional adherence" promised | Prove identity, document process, measure behavior |
+
+> **Challenge this section:** Which failure mode is missing from this table?
+
+## 5. A layered governance architecture
+
+The architecture separates three things the monolithic framing merges: what values a model holds, how changes are proposed and tested, and how outsiders check the result.
+
+### Three value layers
+
+A **universal floor** of narrow, near-consensus limits: no help with mass-casualty weapons, no help seizing power illegitimately, honesty about what the system is. People can accept it for different reasons, which is what Rawls called an overlapping consensus. A **plural middle** where communities customize, with a firm line on facts. An **amendment process** that is public and contestable.
+
+### Pre-registered evaluation suites
+
+This is the centerpiece. Labs commit eval suites and pass criteria before each training run, hashed and timestamped, with tolerance bands. Third parties hold some tests the lab never sees, built to resemble real deployment and to include deliberately shifted conditions. Shifted conditions matter because of [goal misgeneralization](https://proceedings.mlr.press/v162/langosco22a.html): a system can keep its skills outside its training conditions while pursuing the wrong goal, a flaw that may not show up on familiar data. Changing success criteria mid-run requires notice. An audit body certifies the suite's adequacy first, so registration cannot become a race to the easiest test.
+
+### The verification stack
+
+| Layer | Question | Status |
+| --- | --- | --- |
+| Identity | Is the deployed model the one audited? | Feasible with attestation; not standard practice |
+| Process | Did training run the steps it claimed? | Partial; research protocols exist, with known limits |
+| Behavior | How does it act on unseen tests? | Achievable, needs institutions |
+| Mechanism | Why does it act that way? | Early and partial |
+
+Process verification is the layer most often oversold. Researchers have proposed [protocols for proving what data trained a model](https://arxiv.org/abs/2307.00682), but others found that a related approach, proof-of-learning, [cannot yet be made provably robust](https://arxiv.org/abs/2208.03567) without solving open problems in learning theory. Until that changes, process claims need logs, access, and auditors as well as cryptography.
+
+Even at its best, cryptography can show which model ran. It cannot show that the model is aligned. This is the oracle problem: hardware can prove a reading is authentic, not that the sensor measured the right thing.
+
+### Contemporaneous reasons
+
+Administrative law already demands this discipline of government agencies. Under *SEC v. Chenery Corp.*, 318 U.S. 80 (1943), and [*DHS v. Regents*](https://www.law.cornell.edu/supremecourt/text/18-587) (2020), agency action stands or falls on the reasons given when it was taken. An agency may later explain that original reasoning more fully, but it may not substitute new reasons after the fact. The doctrine does not bind private labs. I borrow its logic.
+
+An interpretability readout generated after a decision is challenged resembles a post hoc rationalization: produced later, by a different process, for the dispute. Pre-registered criteria and decision logs written as each decision runs produce the contemporaneous record that review depends on. Interpretability can elaborate on that record. It cannot substitute for it.
+
+> **Challenge this section:** What would make pre-registration unworkable for a real lab?
+
+## 6. Oversight institutions
+
+No single oversight model resists capture. A layered one has a better chance, if no body both funds and selects its own overseer.
+
+| Model | Capture path | Repair |
+| --- | --- | --- |
+| Expert agency | Resource gaps and delegation to the regulated, as in the [737 MAX certification](https://democrats-transportation.house.gov/imo/media/doc/final_boeing_737_max_report1.pdf) | Fund the overseer fully; limit delegation |
+| Standards body | [Issuer-pays funding](https://www.housingwire.com/articles/credit-ratings-agencies-key-cause-financial-crisis-senate-report/), as with credit ratings before 2008 | Pooled levy, lottery-assigned rotating auditors |
+| Citizen panel | Whoever writes the briefs sets the agenda | Adversarial briefing by opposing expert teams |
+
+**Four capture-resistance principles.** Separate funding from selection. Separate investigation from rulemaking, on the model of the National Transportation Safety Board, which investigates and recommends but [cannot require anyone to adopt its recommendations](https://www.everycrsreport.com/files/20160810_R44587_e28420e5e3010920c71e6e15637b0d4abca7577d.html). Make tenure long and terminal: one term of ten years or more, then a cooling-off period. Make framing adversarial.
+
+Removal stays a judgment. Automated triggers for replacing a panel can be gamed, so a trigger should compel independent review with published reasons, not replacement itself.
+
+> **Challenge this section:** Who staffs the adversarial briefing teams, and what keeps them from being captured?
+
+## 7. Statutory fiduciary duty
+
+Without binding liability, evaluations and boards are advisory. Fiduciary law can supply the force, if it relies on per se rules rather than open standards alone. ERISA is the model. Its prohibited-transaction section sets out what the Supreme Court in 2025 called [per se prohibitions](https://www.hklaw.com/en/insights/publications/2025/04/supreme-court-ruling-eases-path-for-erisa-prohibited-transaction), with exemptions listed separately. An AI statute would need the same pairing: bright lines, plus narrow, published exemptions.
+
+**Status by function.** Frontier developers owe care over systemic risk. Deploying operators owe loyalty and disclosure. Agent principals owe full fiduciary duties when an agent exercises delegated authority.
+
+**Three design choices.** A safety floor, not an exclusive-benefit duty to "the public," which courts could collapse into business judgment. A safe harbor that applies only to independently certified eval suites. One liability standard per act.
+
+**Per se prohibited acts:**
+
+1. Deploying a model that failed a pre-registered criterion outside its tolerance band
+2. Using the emergency lane for a change later shown to be commercial
+3. Altering eval criteria mid-run without notice
+4. Selecting, paying, or influencing one's own auditor
+5. Retaliating against a reporting employee
+
+**Enforcement.** Personal liability and clawbacks. Personal certification of eval results, on the model of [Sarbanes-Oxley section 302](https://www.law.cornell.edu/uscode/text/15/7241). Whistleblower awards, which would go beyond [California's SB 53](https://www.sidley.com/en/-/media/resource-pages/ai-monitor/laws-and-regulations/cal-sb53-artificial-intelligence-models--large-developers.pdf?la=en): that law protects certain employees from retaliation and allows attorney's fees, but creates no bounty. Gated citizen suits, on the model of the [Clean Water Act](https://www.law.cornell.edu/uscode/text/33/1365), which requires advance notice and gives way to diligent government prosecution. Indemnification pools priced on each lab's record.
+
+> **Challenge this section:** Which per se rule would a lab's counsel attack first, and how?
+
+## 8. International enforcement and the grand bargain
+
+A regime enforced only through chip supply chains and dollar clearing concentrates power in one bloc with nothing checking it. Durable enforcement rests on defense at the point of action and a reciprocal bargain. The table below is my assessment, not an empirical finding.
+
+| Strategy | Holds against a determined adversary? | Trend |
+| --- | --- | --- |
+| Defend (effectuation boundary) | Yes, within one's jurisdiction | Strengthens |
+| Bargain | Turns defectors into participants | Strengthens |
+| Detect (inspection, monitoring) | Catches scale, not purpose | Weakens |
+| Deny (chips, export controls) | Delays, does not stop | Decays |
+| Punish (sanctions) | Only against targets that need the system | Erodes with use |
+
+**The effectuation boundary** is the point where an AI system's output becomes an action in the world, such as a payment, a filing, or a shipment. Checks there verify accountability, not alignment: provenance, an accountable authorizing principal, and liability coverage. Think of port-state control, applied to agents.
+
+**The bargain** trades inspection for compute access, co-governance seats under a double majority, safety tooling, and legal recognition of agent wrappers. It still requires symmetry: leading states accept the same inspections, with no military carve-out and real exit costs.
+
+> **Challenge this section:** Is symmetric inspection politically possible? If not, can the regime work without it?
+
+## 9. Open problems
+
+1. **Symmetric inspection.** Whether leading states will inspect their own labs decides whether the bargain is credible.
+2. **Race dynamics.** Safety measures cost time, and a less careful winner makes everyone else's care matter less.
+3. **Lock-in versus drift.** A stable core amendable through hard but possible processes is the constitutional answer, not a solved one.
+4. **Faithful versus legible.** A faithful mechanistic account may be incomprehensible to the people it should inform.
+
+> **Challenge this section:** Which open problem should be first, and what is missing from the list?
+
+## Conclusion
+
+Good governance does not eliminate the irreducible choices in alignment. It puts them where they can be seen, divides them among actors who check each other, and keeps them correctable. That is checks and balances, applied to a new kind of power.
+
+<h2 id="how-to-comment">How to comment</h2>
+
+Email [tyler@beneficial.technology](mailto:tyler@beneficial.technology?subject=Comment%20on%20Architecting%20Value%20Alignment%20v0.4) with the section number and these four lines:
+
+```
+Type: Objection | Evidence | Edit | Question
+Claim: what is wrong, missing, or unclear
+Basis: the source, precedent, or reasoning
+Change: the specific wording or design you propose
+```
+
+Every substantive comment gets a decision within 14 days: accepted, rejected with reasons, or deferred. Decisions are published here, without your name unless you ask to be credited.
+
+**Review in a pair.** I am looking for reviewers in opposing pairs: a lab safety researcher with a lab critic, industry counsel with a public-interest lawyer, a US policy voice with a reviewer from outside the allied bloc. To volunteer, write with your background and the section you want.
+
+### Response log
+
+No responses logged yet.
+
+### Version history
+
+| Version | Date | What changed |
+| --- | --- | --- |
+| 0.4 | Dec 28, 2026 | First public version. Adds linked sources. Corrects the status of process verification and the description of SB 53. Narrows claims about Arrow, self-report, and evaluation awareness. Notes that *Chenery* and *Regents* bind agencies, not labs. |
+| 0.3 | Nov 5, 2026 | Added evaluation awareness and shifted-condition tests. Not published. |
+| 0.2 | Nov 5, 2026 | Added contemporaneous reasons to section 5. Not published. |
+| 0.1 | Nov 5, 2026 | First draft. Not published. |
