@@ -11,6 +11,7 @@ import { HopCounter, WallFilter, PilotPlan } from "@/components/figures/lkg-inte
 import { DriftCheck } from "@/components/figures/lexops-interactives";
 import { WeightsSelector, TierLadder, ClaimChecker } from "@/components/figures/sendable-interactives";
 import { TokenLinkChecker, TokenWalkthrough } from "@/components/figures/tokenized-interactives";
+import { TrustShiftChart, AgentRails, ProofReadiness } from "@/components/figures/trust-interactives";
 import {
   BillionCounter,
   CommonsRegimes,
@@ -60,6 +61,9 @@ export function Figure({
 
 export const mdxComponents = {
   Figure,
+  TrustShiftChart,
+  AgentRails,
+  ProofReadiness,
   SeriesContainmentMesh,
   AgentCorpPipeline,
   ControlBoundary,
